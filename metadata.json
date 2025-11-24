@@ -1,0 +1,5 @@
+{
+  "name": "Knit Visualiser",
+  "description": "A React application for visualizing knitting patterns with striping and gauge calculations, featuring AI-powered pattern generation.",
+  "requestFramePermissions": []
+}

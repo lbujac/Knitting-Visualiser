@@ -1,91 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Knit Visualiser</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="kv-header">
-      <h1 class="kv-title">Knit Visualiser</h1>
-      <nav class="kv-actions">
-        <button id="newDesignBtn" class="kv-btn">New</button>
-        <button id="saveJsonBtn" class="kv-btn">Save</button>
-        <button id="loadJsonBtn" class="kv-btn">Load</button>
-        <button id="exportPngBtn" class="kv-btn kv-btn-primary">Export</button>
-        <input id="hiddenFile" type="file" accept="application/json" style="display:none" />
-      </nav>
-    </header>
-
-    <main class="kv-main">
-      <aside class="kv-controls" id="controls">
-        <section class="kv-section">
-          <h2 class="kv-section-title">Size</h2>
-          <label class="kv-field">
-            <span>Total stitches</span>
-            <input id="stitchesInput" type="number" min="1" value="68" />
-          </label>
-          <label class="kv-field">
-            <span>Total rows</span>
-            <input id="rowsInput" type="number" min="1" value="84" />
-          </label>
-        </section>
-
-        <section class="kv-section">
-          <h2 class="kv-section-title">Scale (Gauge)</h2>
-          <div class="kv-hint">Default: 17 stitches = 10 cm, 21 rows = 10 cm</div>
-          <label class="kv-field">
-            <span>Stitches per 10 cm</span>
-            <input id="gaugeStitchesInput" type="number" min="1" value="17" />
-          </label>
-          <label class="kv-field">
-            <span>Rows per 10 cm</span>
-            <input id="gaugeRowsInput" type="number" min="1" value="21" />
-          </label>
-          <div id="approxSize" class="kv-hint">Approx size: –</div>
-        </section>
-
-        <section class="kv-section">
-          <h2 class="kv-section-title">Add colour band.</h2>
-          <label class="kv-field">
-            <span>Colour</span>
-            <input id="bandColorInput" type="color" value="#b56576" />
-          </label>
-          <label class="kv-field">
-            <span>Rows in band</span>
-            <input id="bandRowsInput" type="number" min="1" value="6" />
-          </label>
-          <button id="addBandBtn" class="kv-btn">Add band</button>
-        </section>
-
-        <section class="kv-section">
-          <h2 class="kv-section-title">Bands</h2>
-          <ul id="bandsList" class="kv-bands"></ul>
-        </section>
-      </aside>
-
-      <section class="kv-canvas-wrap">
-        <div class="kv-canvas-toolbar">
-          <button id="fitBtn" class="kv-btn">Fit to screen</button>
-          <label class="kv-field kv-inline">
-            <span>Zoom</span>
-            <input id="zoomInput" type="range" min="20" max="100" value="60" />
-          </label>
-        </div>
-        <canvas id="kvCanvas"></canvas>
-      </section>
-    </main>
-
-    <footer class="kv-footer">
-      <div>Tip: Add colour bands to build up your design by rows.</div>
-    </footer>
-
-    <script src="app.js"></script>
-  </body>
-  </html>
-
-
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom scrollbar for a cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c1c1c1; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 text-gray-900 font-sans h-screen overflow-hidden">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
